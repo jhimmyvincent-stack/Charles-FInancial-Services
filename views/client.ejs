@@ -1,0 +1,17 @@
+<%- include('partials/top', { title: client.name }) %>
+<% const base = `/admin/clients/${client.id}`; %>
+<p><a href="/admin">All clients</a></p><h1><%= client.name %></h1><p class="muted"><%= client.email %></p>
+<div id="status"><% for (const e of engagements) { %><section><h2><%= e.title %></h2><%- include('partials/progress', { stage: e.stage }) %>
+<form class="inline" method="post" action="<%= base %>/stage"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="engagement" value="<%= e.id %>">
+<label for="stage<%= e.id %>">Stage</label><select id="stage<%= e.id %>" name="stage"><% STAGES.forEach((s, i) => { %><option value="<%= i %>"<%= i === e.stage ? ' selected' : '' %>><%= s %></option><% }) %></select><button>Update stage</button></form></section><% } %></div>
+<div class="cols"><div>
+<section id="requests"><h2>Needed from client</h2><ul class="rows"><% for (const r of requests) { %><li><span class="<%= r.received ? 'struck' : '' %>"><%= r.label %></span>
+<form method="post" action="<%= base %>/requests/<%= r.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link"><%= r.received ? 'Ask again' : 'Mark received' %></button></form></li><% } %></ul>
+<form method="post" action="<%= base %>/requests"><input type="hidden" name="_csrf" value="<%= csrf %>"><label for="label">Ask for something else</label><input id="label" name="label" maxlength="200" required><button>Add request</button></form></section>
+<section id="documents"><h2>Documents</h2><h3>From client</h3><%- include('partials/doclist', { docs: documents.filter((d) => d.from_role === 'client'), empty: 'Nothing uploaded yet.' }) %>
+<h3>From you</h3><%- include('partials/doclist', { docs: documents.filter((d) => d.from_role === 'admin'), empty: 'Nothing shared yet.' }) %>
+<h3>Share a document</h3><%- include('partials/upload', { action: `${base}/documents` }) %></section></div><div>
+<section id="messages"><h2>Messages</h2><%- include('partials/thread', { action: `${base}/messages` }) %></section>
+<section id="intake"><h2><%= TAX_YEAR %> questionnaire</h2><% if (!intake) { %><p class="muted">Not started.</p><% } else { %><p class="muted"><%= intake.submitted ? 'Submitted' : 'Draft, last saved' %> <%= date(intake.updated_at) %></p><%- include('partials/answers', { data: intake.data }) %>
+<% if (intake.submitted) { %><form method="post" action="<%= base %>/intake/reopen"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="second">Let client edit</button></form><% } } %></section></div></div>
+<%- include('partials/bottom') %>

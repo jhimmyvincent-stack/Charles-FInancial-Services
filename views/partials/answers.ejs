@@ -1,0 +1,1 @@
+<dl><% for (const q of INTAKE) { const v = [data[q.key] ?? []].flat().filter(Boolean); %><dt><%= q.label %></dt><dd><%= v.length ? v.join(', ') : 'None given' %></dd><% } %></dl>

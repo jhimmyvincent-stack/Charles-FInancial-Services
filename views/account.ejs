@@ -1,0 +1,5 @@
+<%- include('partials/top', { title: 'Account' }) %>
+<div class="narrow"><h1>Account</h1><p><%= user.name %><br><span class="muted"><%= user.email %></span></p><h2>Change password</h2><% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/account"><input type="hidden" name="_csrf" value="<%= csrf %>"><label for="current">Current password</label><input id="current" type="password" name="current" autocomplete="current-password" required>
+<label for="password">New password (12 characters or more)</label><input id="password" type="password" name="password" minlength="12" autocomplete="new-password" required><button>Change password</button></form></div>
+<%- include('partials/bottom') %>

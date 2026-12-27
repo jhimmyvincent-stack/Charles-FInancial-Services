@@ -1,0 +1,4 @@
+<%- include('partials/top', { title: 'Client added' }) %>
+<div class="narrow"><h1><%= values.name %> is added</h1><p>They sign in as <strong><%= values.email %></strong> with this temporary password:</p><p><code><%= password %></code></p>
+<p>Copy it now. It isn’t shown again. They can change it under Account.</p><a class="button" href="/admin/clients/<%= id %>">Open client</a></div>
+<%- include('partials/bottom') %>

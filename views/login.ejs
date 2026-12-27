@@ -1,0 +1,10 @@
+<%- include('partials/top', { title: 'Sign in' }) %>
+<div class="narrow"><h1>Sign in to your client portal</h1>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/login">
+  <label for="email">Email</label><input id="email" type="email" name="email" value="<%= email %>" autocomplete="username" required>
+  <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+  <button>Sign in</button>
+</form>
+<p class="muted">Demo accounts: dana@example.com (client) and admin@example.com (practice). The password for both is demo-portal-only.</p></div>
+<%- include('partials/bottom') %>

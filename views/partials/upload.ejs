@@ -1,0 +1,13 @@
+<form method="post" action="<%= action %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% if (locals.open?.length) { %>
+  <label for="request">What is this for?</label>
+  <select id="request" name="request"><% for (const r of open) { %><option value="<%= r.id %>"><%= r.label %></option><% } %><option value="">Something else</option></select>
+  <% } %>
+  <label for="category">Type of document</label>
+  <select id="category" name="category" required><option value="">Choose one</option><% for (const c of CATEGORIES) { %><option><%= c %></option><% } %></select>
+  <label for="file">File</label>
+  <input id="file" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlsx" required>
+  <p class="muted">PDF, JPG, PNG, DOCX or XLSX, up to 10 MB.</p>
+  <button>Upload document</button>
+</form>

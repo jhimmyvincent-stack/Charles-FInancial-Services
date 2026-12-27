@@ -1,0 +1,7 @@
+<%- include('partials/top', { title: 'Clients' }) %>
+<div class="head"><h1>Clients</h1><a class="button" href="/admin/clients/new">Add client</a></div>
+<section class="scroll"><table><thead><tr><th>Client</th><th>Work</th><th>Stage</th><th>Waiting on client</th><th>Questionnaire</th><th>Messages</th></tr></thead><tbody>
+<% for (const c of clients) { %><tr><td><a href="/admin/clients/<%= c.id %>"><%= c.name %></a><div class="muted"><%= c.email %></div></td><td><%= c.title %></td><td><%= STAGES[c.stage] %></td>
+<td><%= c.waiting ? `${c.waiting} item${c.waiting > 1 ? 's' : ''}` : 'Nothing' %></td><td><%= c.intake === 1 ? 'Submitted' : c.intake === 0 ? 'Draft' : 'Not started' %></td><td><% if (c.unread) { %><span class="count"><%= c.unread %> new</span><% } else { %>None new<% } %></td></tr><% } %>
+</tbody></table></section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,4 @@
+<%- include('partials/top', { title: 'Activity' }) %>
+<h1>Activity</h1><p class="muted">The latest 200 sign-ins, uploads, downloads and changes.</p><section class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody>
+<% for (const r of rows) { %><tr><td><%= time(r.created_at) %></td><td><%= r.name ?? 'Not signed in' %></td><td><%= r.action.replaceAll('_', ' ') %></td><td><%= r.detail %></td></tr><% } %></tbody></table></section>
+<%- include('partials/bottom') %>

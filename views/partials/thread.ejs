@@ -1,0 +1,9 @@
+<% if (!messages.length) { %><p class="muted">No messages yet.</p><% } %>
+<ol class="thread"><% for (const m of messages) { %>
+<li class="<%= m.from_role === user.role ? 'mine' : '' %>"><p><%= m.body %></p><div class="muted"><%= m.from_role === user.role ? 'You' : m.sender %>, <%= time(m.created_at) %></div></li>
+<% } %></ol>
+<form method="post" action="<%= action %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label for="body">New message</label><textarea id="body" name="body" rows="4" maxlength="5000" required></textarea>
+  <button>Send message</button>
+</form>

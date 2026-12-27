@@ -1,0 +1,4 @@
+<% if (!docs.length) { %><p class="muted"><%= empty %></p><% } else { %>
+<ul class="rows"><% for (const d of docs) { %>
+<li><div><a href="/documents/<%= d.id %>"><%= d.name %></a><div class="muted"><%= d.category %>, <%= size(d.size) %></div></div><span class="muted"><%= date(d.created_at) %></span></li>
+<% } %></ul><% } %>

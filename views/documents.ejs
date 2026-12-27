@@ -1,0 +1,6 @@
+<%- include('partials/top', { title: 'Documents' }) %>
+<h1>Documents</h1><div class="cols"><div>
+<section><h2>From us</h2><%- include('partials/doclist', { docs: documents.filter((d) => d.from_role === 'admin'), empty: 'Finished returns and letters will appear here.' }) %></section>
+<section><h2>From you</h2><%- include('partials/doclist', { docs: documents.filter((d) => d.from_role === 'client'), empty: 'You haven’t uploaded anything yet.' }) %></section></div>
+<section id="upload"><h2>Upload a document</h2><%- include('partials/upload', { action: '/documents', open: requests.filter((r) => !r.received) }) %></section></div>
+<%- include('partials/bottom') %>

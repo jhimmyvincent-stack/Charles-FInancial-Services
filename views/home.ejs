@@ -1,0 +1,16 @@
+<%- include('partials/top', { title: 'Home' }) %>
+<% const open = requests.filter((r) => !r.received); %>
+<h1>Welcome, <%= user.name %></h1>
+<% for (const e of engagements) { %>
+<section><h2><%= e.title %></h2><%- include('partials/progress', { stage: e.stage }) %><p class="muted">Updated <%= date(e.updated_at) %></p></section>
+<% } %>
+<div class="cols"><section><h2>What we need from you</h2>
+<% if (!open.length && intake?.submitted) { %><p>Nothing right now. We’ll message you if that changes.</p><% } else { %>
+<ul class="rows">
+<% if (!intake?.submitted) { %><li><span><%= TAX_YEAR %> tax questionnaire</span><a href="/intake"><%= intake ? 'Continue' : 'Start' %></a></li><% } %>
+<% for (const r of open) { %><li><span><%= r.label %></span><a href="/documents#upload">Upload</a></li><% } %>
+</ul><% } %></section>
+<section><h2>Latest message</h2>
+<% const last = messages.at(-1); if (last) { %><p class="clip"><%= last.body %></p><p class="muted"><%= last.from_role === 'client' ? 'You' : last.sender %>, <%= time(last.created_at) %></p><a href="/messages">Open messages</a>
+<% } else { %><p>No messages yet. <a href="/messages">Send us one</a></p><% } %></section></div>
+<%- include('partials/bottom') %>

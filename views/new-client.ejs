@@ -1,0 +1,6 @@
+<%- include('partials/top', { title: 'Add client' }) %>
+<div class="narrow"><h1>Add client</h1><% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/admin/clients"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label for="name">Name</label><input id="name" name="name" value="<%= values.name %>" required><label for="email">Email</label><input id="email" name="email" type="email" value="<%= values.email %>" required>
+<label for="title">Work you’re doing for them</label><input id="title" name="title" value="<%= values.title || `${TAX_YEAR} individual return` %>" required><button>Add client</button></form></div>
+<%- include('partials/bottom') %>

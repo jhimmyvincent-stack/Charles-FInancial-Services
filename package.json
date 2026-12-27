@@ -1,0 +1,20 @@
+{
+  "name": "client-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Client portal prototype for Charles Financial Services (fake data only)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "reset": "node src/reset.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

@@ -1,0 +1,3 @@
+<ol class="progress">
+<% STAGES.forEach((s, i) => { %><li class="<%= i < stage ? 'done' : i === stage ? 'now' : '' %>"<% if (i === stage) { %> aria-current="step"<% } %>><%= s %></li><% }) %>
+</ol>

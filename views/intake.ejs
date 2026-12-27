@@ -1,0 +1,15 @@
+<%- include('partials/top', { title: 'Questionnaire' }) %>
+<h1><%= TAX_YEAR %> tax questionnaire</h1>
+<% if (intake?.submitted) { %><section><p>Submitted <%= date(intake.updated_at) %>. Send us a <a href="/messages">message</a> if something needs to change.</p><%- include('partials/answers', { data: intake.data }) %></section>
+<% } else { const d = intake?.data ?? {}; %>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<section><p>Your answers help us work out which documents to ask for. Please don’t enter Social Security or bank account numbers here.</p>
+<form method="post" action="/intake" novalidate><input type="hidden" name="_csrf" value="<%= csrf %>">
+<% for (const q of INTAKE) { if (q.type === 'checks') { %>
+<fieldset><legend><%= q.label %></legend><% for (const o of q.options) { %><label class="check"><input type="checkbox" name="<%= q.key %>" value="<%= o %>"<%= d[q.key]?.includes(o) ? ' checked' : '' %>> <%= o %></label><% } %></fieldset>
+<% } else { %><label for="<%= q.key %>"><%= q.label %><%= q.required ? '' : ' (optional)' %></label>
+<% if (q.type === 'select') { %><select id="<%= q.key %>" name="<%= q.key %>"><option value="">Choose one</option><% for (const o of q.options) { %><option<%= d[q.key] === o ? ' selected' : '' %>><%= o %></option><% } %></select>
+<% } else if (q.type === 'number') { %><input id="<%= q.key %>" name="<%= q.key %>" type="number" min="0" max="99" value="<%= d[q.key] ?? '' %>">
+<% } else { %><textarea id="<%= q.key %>" name="<%= q.key %>" rows="4" maxlength="3000"><%= d[q.key] ?? '' %></textarea><% } } } %>
+<button name="action" value="submit">Submit questionnaire</button> <button class="second" name="action" value="draft">Save draft</button></form></section><% } %>
+<%- include('partials/bottom') %>

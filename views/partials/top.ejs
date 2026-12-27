@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | Charles Financial Services</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p class="demo">Prototype with fake data. Don’t enter or upload real client information.</p>
+<header><div class="wrap bar">
+  <a class="brand" href="<%= locals.user ? '/portal' : '/' %>">Charles Financial Services</a>
+  <% if (locals.user) { const links = user.role === 'admin'
+    ? [['clients','/admin','Clients'],['activity','/admin/activity','Activity']]
+    : [['home','/home','Home'],['documents','/documents','Documents'],['messages','/messages','Messages'],['intake','/intake','Questionnaire']]; %>
+  <nav aria-label="Main">
+    <% for (const [key, href, label] of [...links, ['account','/account','Account']]) { %>
+    <a href="<%= href %>"<% if (page === key) { %> aria-current="page"<% } %>><%= label %><% if (key === 'messages' && locals.unread) { %> <span class="count"><%= unread %> new</span><% } %></a>
+    <% } %>
+    <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Sign out</button></form>
+  </nav>
+  <% } %>
+</div></header>
+<main class="wrap">
+<% if (locals.notice) { %><p class="notice" role="status"><%= notice %></p><% } %>
