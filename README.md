@@ -38,7 +38,6 @@ Open http://localhost:3000 for the website, and choose **Client login** for the 
 
 `site/` can go on any static host, separately from the portal. Before it does:
 
-- Replace every highlighted `[placeholder]` (search `site/` for `class="fill"`).
 - Check that the services described are the ones offered.
 - Point the **Client login** links and the portal link on the contact page at the real portal, or remove them until it exists.
 

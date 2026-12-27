@@ -139,7 +139,7 @@ test('the public website works signed out and its links resolve', async () => {
   for (const url of ['/', '/services.html', '/contact.html']) {
     const r = await fetch(base + url);
     assert.equal(r.status, 200, url);
-    for (const [, href] of (await r.text()).matchAll(/href="([^"#]+)/g)) {
+    for (const [, href] of (await r.text()).matchAll(/href="(?!tel:|mailto:)([^"#]+)/g)) {
       assert.equal((await fetch(new URL(href, base + url))).status, 200, `${url} -> ${href}`);
     }
   }
