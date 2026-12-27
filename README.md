@@ -13,7 +13,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000 for the website, and choose **Client login** for the portal. Every demo account uses the password `demo-portal-only`:
+Open http://localhost:3000 for the website and http://localhost:3000/login for the portal. Every demo account uses the password `demo-portal-only`:
 
 | Account | Sees |
 | --- | --- |
@@ -36,10 +36,14 @@ Open http://localhost:3000 for the website, and choose **Client login** for the 
 
 ## Publishing the website
 
-`site/` can go on any static host, separately from the portal. Before it does:
+`.github/workflows/pages.yml` publishes `site/`, and only `site/`, to GitHub Pages. To turn it on:
 
-- Check that the services described are the ones offered.
-- Point the **Client login** links and the portal link on the contact page at the real portal, or remove them until it exists.
+1. In the repository on GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+2. Open the **Actions** tab, choose **Publish website**, then **Run workflow**.
+
+Once there is a `main` branch, changes to `site/` on it publish by themselves.
+
+The website doesn't mention the portal while the portal is a prototype. Add a client login link once a real one exists.
 
 ## Before real clients
 

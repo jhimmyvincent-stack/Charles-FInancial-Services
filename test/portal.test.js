@@ -139,7 +139,9 @@ test('the public website works signed out and its links resolve', async () => {
   for (const url of ['/', '/services.html', '/contact.html']) {
     const r = await fetch(base + url);
     assert.equal(r.status, 200, url);
-    for (const [, href] of (await r.text()).matchAll(/href="(?!tel:|mailto:)([^"#]+)/g)) {
+    const html = await r.text();
+    assert.doesNotMatch(html, /portal|login|href="\//i, `${url} must work without the portal, under any path`);
+    for (const [, href] of html.matchAll(/href="(?!tel:|mailto:)([^"#]+)/g)) {
       assert.equal((await fetch(new URL(href, base + url))).status, 200, `${url} -> ${href}`);
     }
   }
