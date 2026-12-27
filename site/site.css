@@ -20,8 +20,8 @@ p { margin:0 0 16px; } a { color:#234f9c; }
 .track ol { list-style:none; margin:0; padding:0; } .track li { border-left:6px solid var(--line); padding:7px 14px; margin-bottom:4px; color:var(--muted); }
 .track .done { border-color:var(--go); } .track .now { border-color:var(--navy); color:var(--navy); font-weight:700; background:var(--tint); }
 .block { padding-top:64px; padding-bottom:64px; }
-.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 40px; margin-top:28px; }
-.three a { color:inherit; text-decoration:none; border-top:3px solid var(--navy); padding-top:16px; } .three a:hover h3 { text-decoration:underline; }
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 56px; margin-top:28px; }
+.cards a { color:inherit; text-decoration:none; border-top:3px solid var(--navy); padding-top:16px; } .cards a:hover h3 { text-decoration:underline; }
 .band { background:var(--tint); padding:64px 0; } .band .split { align-items:start; }
 .steps, .ticks { margin:0; padding-left:1.2em; } .steps li { margin-bottom:14px; padding-left:6px; } .steps li::marker { font-weight:700; color:var(--navy); } .ticks li { margin-bottom:8px; }
 .close { text-align:center; }
@@ -29,4 +29,4 @@ p { margin:0 0 16px; } a { color:#234f9c; }
 dl { display:grid; grid-template-columns:90px 1fr; gap:10px 16px; margin:0 0 40px; } dt { font-weight:700; } dd { margin:0; justify-self:start; }
 footer { border-top:1px solid var(--line); padding:32px 0; font-size:16px; color:var(--muted); } footer .wrap { display:grid; grid-template-columns:1fr 1fr; gap:8px 48px; }
 :focus-visible { outline:3px solid #e0a100; outline-offset:2px; }
-@media (max-width:760px) { .split, .three, footer .wrap { grid-template-columns:minmax(0,1fr); } .three { gap:20px; } .hero { padding:44px 0; } .block, .band { padding-top:44px; padding-bottom:44px; } }
+@media (max-width:760px) { .split, .cards, footer .wrap { grid-template-columns:minmax(0,1fr); } .cards { gap:20px; } .hero { padding:44px 0; } .block, .band { padding-top:44px; padding-bottom:44px; } }
