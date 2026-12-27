@@ -136,7 +136,7 @@ test('signing out ends the session; repeated failures lock sign-in', async () =>
 });
 
 test('the public website works signed out and its links resolve', async () => {
-  for (const url of ['/', '/services.html', '/contact.html']) {
+  for (const url of ['/', '/services.html', '/contact.html', '/home.htm']) {
     const r = await fetch(base + url);
     assert.equal(r.status, 200, url);
     const html = await r.text();
